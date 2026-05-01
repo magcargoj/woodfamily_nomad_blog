@@ -24,65 +24,90 @@ import { createClient } from '@/utils/supabase/server';
 
 // Content Discovery Utilities
 export async function getPosts() {
-  const supabase = await createClient();
-  const { data: posts, error } = await supabase
-    .from('posts')
-    .select('*')
-    .order('date', { ascending: false });
-  
-  if (error) {
-    console.error('Error fetching posts:', error);
+  try {
+    const supabase = await createClient();
+    const { data: posts, error } = await supabase
+      .from('posts')
+      .select('*')
+      .order('date', { ascending: false });
+    
+    if (error) {
+      console.error('Error fetching posts:', error);
+      return [];
+    }
+    return posts || [];
+  } catch (error) {
+    console.error('getPosts failed:', error);
     return [];
   }
-  return posts;
 }
 
 export async function getPostBySlug(slug) {
-  const supabase = await createClient();
-  const { data: post, error } = await supabase
-    .from('posts')
-    .select('*')
-    .eq('slug', slug)
-    .single();
-  
-  if (error) {
-    console.error('Error fetching post:', error);
+  try {
+    const supabase = await createClient();
+    const { data: post, error } = await supabase
+      .from('posts')
+      .select('*')
+      .eq('slug', slug)
+      .single();
+    
+    if (error) {
+      console.error('Error fetching post:', error);
+      return null;
+    }
+    return post;
+  } catch (error) {
+    console.error('getPostBySlug failed:', error);
     return null;
   }
-  return post;
 }
 
 export async function getPostsByAuthor(authorId) {
-  const supabase = await createClient();
-  const { data: posts, error } = await supabase
-    .from('posts')
-    .select('*')
-    .eq('author', authorId)
-    .order('date', { ascending: false });
-  
-  return posts || [];
+  try {
+    const supabase = await createClient();
+    const { data: posts, error } = await supabase
+      .from('posts')
+      .select('*')
+      .eq('author', authorId)
+      .order('date', { ascending: false });
+    
+    return posts || [];
+  } catch (error) {
+    console.error('getPostsByAuthor failed:', error);
+    return [];
+  }
 }
 
 export async function getPostsByCountry(countryId) {
-  const supabase = await createClient();
-  const { data: posts, error } = await supabase
-    .from('posts')
-    .select('*')
-    .eq('country', countryId)
-    .order('date', { ascending: false });
-  
-  return posts || [];
+  try {
+    const supabase = await createClient();
+    const { data: posts, error } = await supabase
+      .from('posts')
+      .select('*')
+      .eq('country', countryId)
+      .order('date', { ascending: false });
+    
+    return posts || [];
+  } catch (error) {
+    console.error('getPostsByCountry failed:', error);
+    return [];
+  }
 }
 
 export async function getPostsByTopic(topicId) {
-  const supabase = await createClient();
-  const { data: posts, error } = await supabase
-    .from('posts')
-    .select('*')
-    .eq('topic', topicId)
-    .order('date', { ascending: false });
-  
-  return posts || [];
+  try {
+    const supabase = await createClient();
+    const { data: posts, error } = await supabase
+      .from('posts')
+      .select('*')
+      .eq('topic', topicId)
+      .order('date', { ascending: false });
+    
+    return posts || [];
+  } catch (error) {
+    console.error('getPostsByTopic failed:', error);
+    return [];
+  }
 }
 
 // SEO / JSON-LD Utility
