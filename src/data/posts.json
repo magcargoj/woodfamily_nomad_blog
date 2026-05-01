@@ -1,0 +1,35 @@
+[
+  {
+    "title": "First Base: Why we chose Antigua",
+    "slug": "why-antigua",
+    "author": "jeremy",
+    "country": "guatemala",
+    "topic": "logistics",
+    "date": "2026-04-20",
+    "excerpt": "The technical and logistical reasons behind our first global base jump.",
+    "readTime": "5 min",
+    "thumbnail": "🌋"
+  },
+  {
+    "title": "5th Grade on a Volcano",
+    "slug": "5th-grade-volcano",
+    "author": "brooklynne",
+    "country": "guatemala",
+    "topic": "education",
+    "date": "2026-04-22",
+    "excerpt": "How road schooling works when your classroom is a colonial city.",
+    "readTime": "3 min",
+    "thumbnail": "🎒"
+  },
+  {
+    "title": "Oaxacan Chocolate Audit",
+    "slug": "oaxacan-chocolate-audit",
+    "author": "ashley",
+    "country": "mexico",
+    "topic": "snacks",
+    "date": "2026-04-23",
+    "excerpt": "The results of the Snack Lab’s first major Mexican investigation.",
+    "readTime": "4 min",
+    "thumbnail": "🍫"
+  }
+]
