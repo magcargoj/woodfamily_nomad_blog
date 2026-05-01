@@ -1,20 +1,15 @@
-'use client';
-
-import { useEffect } from 'react';
-import { pushToDataLayer } from '@/lib/gtm';
 import { getFamilyRegistry } from '@/lib/family';
-import { POSTS } from '@/lib/blog';
+import { getPosts } from '@/lib/blog';
 import { BlogCard } from '@/components/BlogCard';
+import GtmTracker from '@/components/GtmTracker';
 
-export default function Home() {
+export default async function Home() {
   const family = getFamilyRegistry();
-
-  useEffect(() => {
-    pushToDataLayer('page_view', { page_type: 'homepage_global_storyteller_v1' });
-  }, []);
+  const posts = await getPosts();
 
   return (
     <main>
+      <GtmTracker event="page_view" data={{ page_type: 'homepage_global_storyteller_v1' }} />
       
       {/* High-End Editorial Hero */}
       <section className="container" style={{ marginTop: '1rem', marginBottom: '4rem' }}>
@@ -59,7 +54,7 @@ export default function Home() {
         </div>
         
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '3rem' }}>
-          {POSTS.map((post) => (
+          {posts.map((post) => (
             <BlogCard key={post.slug} post={post} />
           ))}
         </div>

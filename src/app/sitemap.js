@@ -1,7 +1,8 @@
-import { POSTS, COUNTRIES, TOPICS } from '@/lib/blog';
+import { COUNTRIES, TOPICS, getPosts } from '@/lib/blog';
 
-export default function sitemap() {
+export default async function sitemap() {
   const baseUrl = 'https://woodfamilync.com';
+  const posts = await getPosts();
 
   // Base Pages
   const routes = ['', '/blog', '/countries', '/topics', '/about'].map((route) => ({
@@ -10,7 +11,7 @@ export default function sitemap() {
   }));
 
   // Blog Posts
-  const blogPosts = POSTS.map((post) => ({
+  const blogPosts = posts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: post.date,
   }));

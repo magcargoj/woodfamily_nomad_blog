@@ -1,29 +1,38 @@
 'use server';
 
-import fs from 'fs';
-import path from 'path';
+import { createClient } from '@/utils/supabase/server';
+import { revalidatePath } from 'next/cache';
 
 export async function savePost(formData) {
   try {
-    // Define the path to the posts.json file
-    const dataFilePath = path.join(process.cwd(), 'src', 'data', 'posts.json');
-    
-    // Read existing posts
-    let posts = [];
-    if (fs.existsSync(dataFilePath)) {
-      const fileData = fs.readFileSync(dataFilePath, 'utf8');
-      posts = JSON.parse(fileData);
-    }
+    const supabase = await createClient();
 
-    // Add the new post to the array
-    posts.unshift(formData); // Add to the beginning
+    // Map frontend camelCase to database snake_case
+    const postData = {
+      title: formData.title,
+      slug: formData.slug,
+      author: formData.author,
+      country: formData.country,
+      topic: formData.topic,
+      date: formData.date,
+      excerpt: formData.excerpt,
+      read_time: formData.readTime || '5 min',
+      thumbnail: formData.thumbnail || '📖',
+      content: formData.content || ''
+    };
 
-    // Write back to the file
-    fs.writeFileSync(dataFilePath, JSON.stringify(posts, null, 2), 'utf8');
+    const { error } = await supabase
+      .from('posts')
+      .insert([postData]);
 
-    return { success: true, message: 'Post successfully saved.' };
+    if (error) throw error;
+
+    revalidatePath('/');
+    revalidatePath('/blog');
+
+    return { success: true, message: 'Post successfully saved to Supabase.' };
   } catch (error) {
     console.error('Error saving post:', error);
-    return { success: false, message: 'Failed to save post.' };
+    return { success: false, message: `Failed to save post: ${error.message}` };
   }
 }

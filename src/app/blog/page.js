@@ -1,9 +1,9 @@
-'use client';
-
-import { POSTS } from '@/lib/blog';
+import { getPosts } from '@/lib/blog';
 import { BlogCard } from '@/components/BlogCard';
 
-export default function BlogListing() {
+export default async function BlogListing() {
+  const posts = await getPosts();
+
   return (
     <main className="pop-container">
       <header style={{ marginBottom: '4rem' }}>
@@ -23,7 +23,7 @@ export default function BlogListing() {
       </div>
 
       <div className="blog-grid">
-        {POSTS.map(post => (
+        {posts.map(post => (
           <BlogCard key={post.slug} post={post} />
         ))}
       </div>

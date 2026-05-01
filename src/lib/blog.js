@@ -1,4 +1,4 @@
-import POSTS_DATA from '@/data/posts.json';
+
 
 export const AUTHORS = {
   jeremy: { id: 'jeremy', name: 'Jeremy', role: 'Architect', color: '#D4A373', bio: 'The technical lead and logistics mastermind.' },
@@ -20,12 +20,70 @@ export const TOPICS = {
   snacks: { id: 'snacks', name: 'Snacks', icon: '🥨', description: 'The global snack lab.' },
 };
 
-export const POSTS = POSTS_DATA;
+import { createClient } from '@/utils/supabase/server';
 
 // Content Discovery Utilities
-export const getPostsByAuthor = (authorId) => POSTS.filter(p => p.author === authorId);
-export const getPostsByCountry = (countryId) => POSTS.filter(p => p.country === countryId);
-export const getPostsByTopic = (topicId) => POSTS.filter(p => p.topic === topicId);
+export async function getPosts() {
+  const supabase = await createClient();
+  const { data: posts, error } = await supabase
+    .from('posts')
+    .select('*')
+    .order('date', { ascending: false });
+  
+  if (error) {
+    console.error('Error fetching posts:', error);
+    return [];
+  }
+  return posts;
+}
+
+export async function getPostBySlug(slug) {
+  const supabase = await createClient();
+  const { data: post, error } = await supabase
+    .from('posts')
+    .select('*')
+    .eq('slug', slug)
+    .single();
+  
+  if (error) {
+    console.error('Error fetching post:', error);
+    return null;
+  }
+  return post;
+}
+
+export async function getPostsByAuthor(authorId) {
+  const supabase = await createClient();
+  const { data: posts, error } = await supabase
+    .from('posts')
+    .select('*')
+    .eq('author', authorId)
+    .order('date', { ascending: false });
+  
+  return posts || [];
+}
+
+export async function getPostsByCountry(countryId) {
+  const supabase = await createClient();
+  const { data: posts, error } = await supabase
+    .from('posts')
+    .select('*')
+    .eq('country', countryId)
+    .order('date', { ascending: false });
+  
+  return posts || [];
+}
+
+export async function getPostsByTopic(topicId) {
+  const supabase = await createClient();
+  const { data: posts, error } = await supabase
+    .from('posts')
+    .select('*')
+    .eq('topic', topicId)
+    .order('date', { ascending: false });
+  
+  return posts || [];
+}
 
 // SEO / JSON-LD Utility
 export function getPostSchema(post) {

@@ -1,24 +1,10 @@
-'use client';
-
-import { use, useEffect } from 'react';
-import { POSTS, AUTHORS, COUNTRIES, getPostSchema } from '@/lib/blog';
-import { pushToDataLayer } from '@/lib/gtm';
+import { AUTHORS, COUNTRIES, getPostSchema, getPostBySlug } from '@/lib/blog';
+import GtmTracker from '@/components/GtmTracker';
 import Link from 'next/link';
 
-export default function BlogPost({ params }) {
-  const { slug } = use(params);
-  const post = POSTS.find(p => p.slug === slug);
-
-  useEffect(() => {
-    if (post) {
-      pushToDataLayer('page_view', { 
-        page_type: 'story_log', 
-        story_slug: post.slug,
-        author: post.author,
-        country: post.country
-      });
-    }
-  }, [post]);
+export default async function BlogPost({ params }) {
+  const { slug } = await params;
+  const post = await getPostBySlug(slug);
 
   if (!post) return <div className="container"><h2>STORY LOG NOT FOUND!</h2></div>;
 
@@ -28,6 +14,16 @@ export default function BlogPost({ params }) {
 
   return (
     <main className="container">
+      <GtmTracker 
+        event="page_view" 
+        data={{ 
+          page_type: 'story_log', 
+          story_slug: post.slug,
+          author: post.author,
+          country: post.country
+        }} 
+      />
+
       {/* JSON-LD Schema for SEO */}
       <script
         type="application/ld+json"
@@ -40,7 +36,7 @@ export default function BlogPost({ params }) {
       
       <article>
         <header style={{ marginBottom: '5rem' }}>
-          <span className="uppercase-label">{country.name} {country.flag} | {post.readTime} READ</span>
+          <span className="uppercase-label">{country.name} {country.flag} | {post.read_time} READ</span>
           <h1 style={{ fontSize: '5rem', lineHeight: 1.1, textAlign: 'left', margin: '1rem 0 3rem' }}>{post.title}</h1>
           
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', borderTop: '1px solid #eee', paddingTop: '2rem' }}>
@@ -62,9 +58,13 @@ export default function BlogPost({ params }) {
             </p>
             
             <p style={{ marginBottom: '2rem' }}>
-              We arrived in {country.name} with three suitcases and six hearts full of excitement. 
-              The transition from a fixed zip code to a global coordinate has been the greatest challenge 
-              and the greatest reward of our lives.
+              {post.content || (
+                <>
+                  We arrived in {country.name} with three suitcases and six hearts full of excitement. 
+                  The transition from a fixed zip code to a global coordinate has been the greatest challenge 
+                  and the greatest reward of our lives.
+                </>
+              )}
             </p>
 
             <div className="tiered-card" style={{ margin: '4rem 0' }}>
